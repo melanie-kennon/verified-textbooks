@@ -26,9 +26,9 @@ real Open Library.
 
 import datetime
 import os
-import sqlite3
 
 import config
+import db as dbmod
 import isbn_lookup
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -44,29 +44,37 @@ def _log(line):
         f.write(stamp + " " + line + "\n")
 
 
-def _ensure_db(db_path):
+def _ensure_db(db_path=None):
     """Make sure the tables exist (the app normally creates them on
-    its first run; the checker must not crash if it runs first)."""
-    probe = sqlite3.connect(db_path)
+    its first run; the checker must not crash if it runs first).
+
+    Uses the same database as the app: Turso when it is configured,
+    otherwise the local file at db_path (or the default file).
+    """
+    db = dbmod.connect(db_path)
     try:
-        probe.execute("SELECT 1 FROM listings LIMIT 1")
+        db.execute("SELECT 1 FROM listings LIMIT 1")
         return
-    except sqlite3.OperationalError:
+    except Exception:
         pass
     finally:
-        probe.close()
+        db.close()
     import app as appmod
-    appmod.DB_PATH = db_path
+    if db_path is not None:
+        appmod.DB_PATH = db_path
     with appmod.app.app_context():
         appmod.init_db()
 
 
-def run_check(db_path=DB_PATH, lookup=None):
-    """Check every listing once. Returns a dict of counts."""
+def run_check(db_path=None, lookup=None):
+    """Check every listing once. Returns a dict of counts.
+
+    db_path is the local SQLite file to check. Leave it out to
+    check the same database the app uses (Turso when configured).
+    """
     lookup = lookup or isbn_lookup.lookup_isbn
     _ensure_db(db_path)
-    db = sqlite3.connect(db_path)
-    db.row_factory = sqlite3.Row
+    db = dbmod.connect(db_path)
     today = datetime.date.today()
     stale_date = (today - datetime.timedelta(days=STALE_AFTER_DAYS)
                   ).isoformat()

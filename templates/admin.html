@@ -3,6 +3,8 @@
 {% block content %}
 <h1>Admin</h1>
 
+<p>Database: {{ db_mode }}.</p>
+
 <h2>Daily check</h2>
 <p>The daily check hides copies the seller has not confirmed in 30 days and re-checks every ISBN on Open Library.</p>
 <form method="post" action="{{ url_for('admin_run_check') }}">

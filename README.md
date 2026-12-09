@@ -150,23 +150,59 @@ Runs are written to `listing_check.log` and to the
 ```bash
 .venv/bin/python test_app.py
 .venv/bin/python test_check_listings.py
+.venv/bin/python test_db.py
+.venv/bin/python test_turso_path.py
 ```
 
 The tests use a throwaway database and a stubbed ISBN lookup, so
-they never touch the live site or the real Open Library.
+they never touch the live site or the real Open Library. The first
+two run against local SQLite; `test_db.py` checks the connection
+layer itself, and `test_turso_path.py` runs the whole app through
+the real libsql client against a throwaway local file, to prove
+the Turso path works end to end.
 
-## Database plan
+## The database (Turso)
 
-The app uses SQLite now, and all SQL uses `?` placeholders, so it
-can move to Turso (libsql, SQLite-compatible) later with only the
-connection layer changed — the same plan as Verified Pets. Do not
-create a Turso database until the catalog and the listing flow are
-settled.
+The app keeps its books, listings, orders and users in a Turso
+database, so nothing resets when the site restarts or redeploys.
+Turso is SQLite-compatible, so all the SQL stayed the same — only
+the connection changed (see `db.py`).
+
+- Database: `verified-textbooks`, AWS US East (Virginia), free
+  plan, $0 a month.
+- Database URL:
+  `libsql://verified-textbooks-melanie-kennon.aws-us-east-1.turso.io`
+- The app talks to Turso with the official `libsql` Python client
+  (`pip install libsql`). When the two variables below are set,
+  the app uses Turso; when they are missing it falls back to the
+  local SQLite file, so local development works with nothing set.
+
+Set these two in the Render dashboard (Environment):
+
+- `TURSO_DATABASE_URL` — the URL above.
+- `TURSO_AUTH_TOKEN` — a database token, Read & Write, never
+  expiring. The token is secret: it is never in this repo, never
+  in `render.yaml` (that file only says `sync: false` for it, so
+  Render never overwrites the dashboard value), and never in chat.
+
+To create the tables and seed the catalog in Turso from your own
+computer, with the two variables set in your shell:
+
+```bash
+python3 migrate_to_turso.py
+```
+
+The admin page says which database the live app is using
+("Turso (live database)" or "Local SQLite file"), so you can see
+at a glance that the switch worked.
 
 ## Deploy
 
-`render.yaml` is included for a Render free web service
-(`gunicorn app:app`). Deploying is a separate step with Melanie's
-Render account — it is not done yet.
+Live at https://verified-textbooks.onrender.com (Render free web
+service, `gunicorn app:app`, auto-deploys on every push). After a
+deploy, add the two Turso variables above in the Render
+dashboard or the app falls back to its throwaway local SQLite
+file — the site still works, but listings would not survive a
+restart. The admin page shows which database is in use.
 
 Built by Melanie Kennon.

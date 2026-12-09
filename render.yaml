@@ -5,3 +5,12 @@ services:
     plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn --bind 0.0.0.0:$PORT --timeout 120 app:app
+    envVars:
+      # The Turso database URL. This is not a secret.
+      - key: TURSO_DATABASE_URL
+        value: libsql://verified-textbooks-melanie-kennon.aws-us-east-1.turso.io
+      # The Turso token is secret and is NOT in this file. Set it in
+      # the Render dashboard (Environment). sync: false means Render
+      # never overwrites the dashboard value from this file.
+      - key: TURSO_AUTH_TOKEN
+        sync: false

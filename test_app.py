@@ -8,6 +8,12 @@ import io
 import os
 import sys
 
+# These tests always run against a local throwaway database, never
+# the live site and never Turso. (The Turso path has its own test
+# file, test_turso_path.py.)
+os.environ.pop("TURSO_DATABASE_URL", None)
+os.environ.pop("TURSO_AUTH_TOKEN", None)
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import app as appmod  # noqa: E402

@@ -26,7 +26,6 @@ payment setup is in progress and the order is still saved.
 
 import os
 import secrets
-import sqlite3
 from datetime import date
 from functools import wraps
 
@@ -37,6 +36,7 @@ from werkzeug.utils import secure_filename
 
 import catalog_seed_data
 import config
+import db as dbmod
 import isbn_lookup
 
 app = Flask(__name__)
@@ -56,8 +56,9 @@ STALE_DAYS = config.STALE_AFTER_DAYS
 
 def get_db():
     if "db" not in g:
-        g.db = sqlite3.connect(DB_PATH)
-        g.db.row_factory = sqlite3.Row
+        # Turso when TURSO_DATABASE_URL and TURSO_AUTH_TOKEN are set,
+        # otherwise the local SQLite file. See db.py.
+        g.db = dbmod.connect(DB_PATH)
     return g.db
 
 
@@ -707,8 +708,11 @@ def admin():
         "SELECT l.*, b.title FROM listings l JOIN books b"
         " ON b.id = l.book_id WHERE l.status = 'hidden'"
         " ORDER BY l.id DESC").fetchall()
+    db_mode = ("Turso (live database)" if dbmod.using_turso()
+               else "Local SQLite file")
     return render_template("admin.html", orders=orders, reports=reports,
-                           users=users, checks=checks, hidden=hidden)
+                           users=users, checks=checks, hidden=hidden,
+                           db_mode=db_mode)
 
 
 @app.route("/admin/run-check", methods=["POST"])
@@ -716,7 +720,9 @@ def admin():
 @role_required("admin")
 def admin_run_check():
     import check_listings
-    result = check_listings.run_check(DB_PATH)
+    # No path: the checker uses the same database as the app —
+    # Turso when it is configured, otherwise the local file.
+    result = check_listings.run_check()
     flash("Daily check done. %d listing%s checked, %d hidden for being"
           " stale, %d re-checked fine."
           % (result["checked"],
@@ -751,8 +757,19 @@ def sitemap():
 
 
 # Also seed on import, so the app works when run under gunicorn on a host
-# (where the __main__ block below never runs).
-if not os.path.exists(DB_PATH):
+# (where the __main__ block below never runs). With Turso configured the
+# tables are created (or left alone) on every worker start — init_db is
+# safe to run again and only seeds when the users table is empty. If
+# Turso cannot be reached at boot, the app still starts and the tables
+# are created on the next good run; the warning shows up in the logs.
+if dbmod.using_turso():
+    try:
+        with app.app_context():
+            init_db()
+    except Exception as exc:  # noqa: BLE001 - boot must not fail on this
+        print("warning: could not reach the Turso database at startup:"
+              " %s" % (exc,))
+elif not os.path.exists(DB_PATH):
     with app.app_context():
         init_db()
 
