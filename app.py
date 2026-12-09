@@ -54,11 +54,29 @@ STALE_DAYS = config.STALE_AFTER_DAYS
 
 # ---------- database ----------
 
+_db_ready = False
+
+
 def get_db():
     if "db" not in g:
         # Turso when TURSO_DATABASE_URL and TURSO_AUTH_TOKEN are set,
         # otherwise the local SQLite file. See db.py.
         g.db = dbmod.connect(DB_PATH)
+        # First use in this process: make sure the tables exist.
+        # This runs here, inside the worker that will use the
+        # connection — never at import time. The Turso client spins
+        # up a Rust tokio runtime when it is created, and a runtime
+        # made before gunicorn forks its workers deadlocks in the
+        # child: the worker hangs and never answers a request.
+        global _db_ready
+        if not _db_ready:
+            _db_ready = True
+            try:
+                init_db()
+            except Exception as exc:  # noqa: BLE001 - keep serving
+                _db_ready = False
+                print("warning: could not set up the database: %s"
+                      % (exc,))
     return g.db
 
 
@@ -756,22 +774,13 @@ def sitemap():
     return "\n".join(xml), 200, {"Content-Type": "application/xml"}
 
 
-# Also seed on import, so the app works when run under gunicorn on a host
-# (where the __main__ block below never runs). With Turso configured the
-# tables are created (or left alone) on every worker start — init_db is
-# safe to run again and only seeds when the users table is empty. If
-# Turso cannot be reached at boot, the app still starts and the tables
-# are created on the next good run; the warning shows up in the logs.
-if dbmod.using_turso():
-    try:
-        with app.app_context():
-            init_db()
-    except Exception as exc:  # noqa: BLE001 - boot must not fail on this
-        print("warning: could not reach the Turso database at startup:"
-              " %s" % (exc,))
-elif not os.path.exists(DB_PATH):
-    with app.app_context():
-        init_db()
+# No database work happens at import time. The tables are created
+# on first use inside the worker (see get_db above). Creating the
+# Turso client at import would build its Rust tokio runtime in the
+# gunicorn master process, before it forks its workers — and the
+# forked runtime deadlocks, so no worker ever answers a request.
+# (That was the Dec 9 crash loop: workers booted, then hung until
+# the 120s timeout killed them.)
 
 
 if __name__ == "__main__":
