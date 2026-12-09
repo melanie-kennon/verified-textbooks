@@ -22,7 +22,10 @@ os.environ["TURSO_AUTH_TOKEN"] = "test-token"
 
 import db as dbmod  # noqa: E402
 import app as appmod  # noqa: E402
+import catalog_seed_data  # noqa: E402
 import isbn_lookup  # noqa: E402
+
+SEED_COUNT = len(catalog_seed_data.CATALOG)
 
 appmod.app.config["TESTING"] = True
 
@@ -67,12 +70,13 @@ def login(email, password):
 
 check("app knows it is on Turso", dbmod.using_turso() is True)
 
-# Home page: all 10 seeded books, no copies yet.
+# Home page: all seeded books, no copies yet.
 r = client.get("/")
 check("home loads on Turso", r.status_code == 200)
 check("home shows Python book", b"Python Programming" in r.data)
 check("home shows They Say / I Say", b"They Say" in r.data)
-check("home shows 10 books", r.data.count(b"No copies listed yet") == 10)
+check("home shows all seeded books",
+      r.data.count(b"No copies listed yet") == SEED_COUNT)
 check("home shows the $5 fee", b"$5 site fee" in r.data)
 
 # Book page.
@@ -156,8 +160,8 @@ check("admin sees the order", b"Python Programming" in r.data)
 import libsql  # noqa: E402
 
 raw = libsql.connect(TURSO_FILE)
-check("raw libsql sees 10 books",
-      raw.execute("SELECT COUNT(*) FROM books").fetchone()[0] == 10)
+check("raw libsql sees all seeded books",
+      raw.execute("SELECT COUNT(*) FROM books").fetchone()[0] == SEED_COUNT)
 check("raw libsql sees the listing",
       raw.execute("SELECT COUNT(*) FROM listings").fetchone()[0] == 1)
 check("raw libsql sees the order",
