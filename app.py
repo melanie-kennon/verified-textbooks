@@ -762,10 +762,15 @@ def robots():
 def sitemap():
     db = get_db()
     books = db.execute("SELECT isbn FROM books ORDER BY id").fetchall()
+    listings = db.execute(
+        "SELECT id FROM listings WHERE status = 'available'"
+        " ORDER BY id").fetchall()
     urls = [url_for("index", _external=True),
             url_for("how_it_works", _external=True)]
     urls += [url_for("book_detail", isbn=b["isbn"], _external=True)
              for b in books]
+    urls += [url_for("listing_detail", listing_id=l["id"], _external=True)
+             for l in listings]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:

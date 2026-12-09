@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://melanie-kennon.github.io/verified-textbooks/sitemap.xml

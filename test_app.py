@@ -200,6 +200,10 @@ check("book page shows the $25 copy", b"$25" in r.data)
 r = client.get("/")
 check("home page shows 1 verified copy",
       b"1</strong> verified copy" in r.data)
+r = client.get("/sitemap.xml")
+check("sitemap lists the available listing",
+      r.status_code == 200
+      and ("/listing/%d" % listing_id).encode() in r.data)
 
 # 9. Buy flow: order has price + $5 fee, pay page says setup in progress
 login("buyer@verifiedtextbooks.com", "buyer123")
