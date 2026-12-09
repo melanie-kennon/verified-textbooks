@@ -687,5 +687,17 @@ CATALOG = [
         "course_code": 'BIO-110',
         "school": 'Rockingham Community College',
     },
+    {
+        # Melanie's own copy, added Dec 9, 2026. Verified live on Open Library.
+        "isbn": '9781943873036',
+        "title": "Murach's R for Data Analysis",
+        "authors": 'Scott McCoy',
+        "edition": '',
+        "publisher": 'Mike Murach & Associates, Inc.',
+        "publish_date": '2023',
+        "cover_url": None,
+        "course_code": 'Data Analysis',
+        "school": 'Forsyth Technical Community College',
+    },
 
 ]
