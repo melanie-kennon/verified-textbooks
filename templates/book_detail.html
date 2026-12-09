@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }} — Verified Textbooks{% endblock %}
+{% block content %}
+<a href="{{ url_for('index') }}">&larr; Back to all books</a>
+<div class="row mt-3">
+  <div class="col-md-4">
+    {% if book.cover_url %}
+    <img class="book-cover-lg border rounded" src="{{ book.cover_url }}" alt="Cover of {{ book.title }}">
+    {% else %}
+    <div class="cover-missing border rounded">No cover image yet.<br>The book is still verified by ISBN.</div>
+    {% endif %}
+  </div>
+  <div class="col-md-8">
+    <span class="badge verified-badge">&#10003; Verified Book</span>
+    <h1 class="mt-2">{{ book.title }}</h1>
+    <p>
+      <strong>Author:</strong> {{ book.authors }}<br>
+      {% if book.edition %}<strong>Edition:</strong> {{ book.edition }}<br>{% endif %}
+      <strong>Publisher:</strong> {{ book.publisher }}{% if book.publish_date %} &middot; {{ book.publish_date }}{% endif %}<br>
+      <strong>ISBN:</strong> {{ book.isbn }}<br>
+      <strong>Course:</strong> {{ book.course_code }}<br>
+      <strong>School:</strong> {{ book.school }}<br>
+      <strong>Verified on:</strong> {{ book.verified_on }}<br>
+      <strong>Last checked:</strong> {{ book.last_checked }}
+    </p>
+    <p>This book was checked against Open Library by its ISBN number. That is how we know it is the real book and the right edition.</p>
+    {% if user %}
+    <a class="btn btn-primary" href="{{ url_for('list_book') }}">List your copy of this book</a>
+    {% else %}
+    <p><a href="{{ url_for('login') }}">Log in</a> to list your copy of this book.</p>
+    {% endif %}
+  </div>
+</div>
+
+<h2 class="mt-4">{{ listings|length }} {{ "copy" if listings|length == 1 else "copies" }} for sale</h2>
+{% if listings %}
+<div class="row">
+  {% for l in listings %}
+  <div class="col-md-6 mb-3">
+    <div class="card">
+      <div class="card-body">
+        <span class="badge verified-badge">&#10003; Verified Copy</span>
+        <h5 class="mt-2">${{ l.price }} — {{ l.condition }}</h5>
+        <p>
+          Seller: {{ l.seller_name }} ({{ l.seller_location }})<br>
+          {{ l.school }}{% if l.course_code %} &middot; {{ l.course_code }}{% endif %}<br>
+          Verified on {{ l.verified_on }} &middot; Last checked {{ l.last_checked }}
+        </p>
+        <a class="btn btn-primary" href="{{ url_for('listing_detail', listing_id=l.id) }}">See this copy</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<p><strong>No copies listed yet — be the first to list this book.</strong></p>
+{% endif %}
+{% endblock %}

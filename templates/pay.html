@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Pay for your order — Verified Textbooks{% endblock %}
+{% block content %}
+<h1>Pay for your order</h1>
+<h2>{{ order.book_title }}</h2>
+<p>
+  Book price: ${{ order.price }}<br>
+  Site fee: ${{ order.site_fee }}<br>
+  <strong>Total: ${{ order.total }}</strong><br>
+  Status: <strong>{{ order.status }}</strong>
+</p>
+{% if stripe_link %}
+<p>Tap the button to pay safely through Stripe.</p>
+<p>On the Stripe page, type your exact total of <strong>${{ order.total }}</strong> in the amount box. It starts at $5.00, so change it to match your total before you pay.</p>
+<a class="btn btn-primary btn-lg" href="{{ stripe_link }}" target="_blank" rel="noopener">Pay ${{ order.total }} with Stripe</a>
+{% else %}
+<div class="alert alert-warning">
+  Payment setup is in progress — your order is saved and Melanie will send you a payment link.
+</div>
+<p>Your order is saved. The seller gets the full ${{ order.price }} book price, and the ${{ order.site_fee }} site fee keeps this site running.</p>
+{% endif %}
+<p class="mt-3"><a href="{{ url_for('my_orders') }}">Back to my orders</a></p>
+{% endblock %}

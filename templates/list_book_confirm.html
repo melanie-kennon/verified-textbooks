@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Check your book — Verified Textbooks{% endblock %}
+{% block content %}
+<h1>Is this your book?</h1>
+<p>We found this book from the ISBN you typed. Check that the title, author and edition match the book in your hand. If they do not match, go back — a wrong edition cannot be listed.</p>
+<div class="row">
+  <div class="col-md-3">
+    {% if book.cover_url %}
+    <img class="book-cover-lg border rounded" src="{{ book.cover_url }}" alt="Cover of {{ book.title }}">
+    {% else %}
+    <div class="cover-missing border rounded">No cover image yet.<br>The book is still verified by ISBN.</div>
+    {% endif %}
+  </div>
+  <div class="col-md-9">
+    <span class="badge verified-badge">&#10003; ISBN Verified</span>
+    <h2 class="mt-2">{{ book.title }}</h2>
+    <p>
+      <strong>Author:</strong> {{ book.authors }}<br>
+      {% if book.edition %}<strong>Edition:</strong> {{ book.edition }}<br>{% endif %}
+      <strong>Publisher:</strong> {{ book.publisher }}{% if book.publish_date %} &middot; {{ book.publish_date }}{% endif %}<br>
+      <strong>ISBN:</strong> {{ book.isbn }}
+    </p>
+  </div>
+</div>
+<h2 class="mt-4">Now tell us about your copy</h2>
+<form method="post" enctype="multipart/form-data">
+  <input type="hidden" name="confirm" value="1">
+  <div class="mb-3">
+    <label class="form-label" for="condition">Condition</label>
+    <select class="form-select" id="condition" name="condition" required>
+      <option value="">Pick one</option>
+      <option>Like New</option>
+      <option>Good</option>
+      <option>Fair</option>
+      <option>Worn but usable</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="price">Your price (whole dollars)</label>
+    <input class="form-control" type="number" id="price" name="price" min="1" placeholder="25" required>
+    <div class="form-text">The buyer pays your price plus a ${{ site_fee }} site fee. You get the full price you set.</div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="photo">Photo of the actual book</label>
+    <input class="form-control" type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png,.webp" required>
+    <div class="form-text">Take a clear photo of the book you are selling — the cover and the ISBN on the back. No stock photos.</div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="school">School</label>
+    <input class="form-control" type="text" id="school" name="school" placeholder="Forsyth Technical Community College">
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="course_code">Course code</label>
+    <input class="form-control" type="text" id="course_code" name="course_code" placeholder="ENG-111">
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="location">Your town</label>
+    <input class="form-control" type="text" id="location" name="location" placeholder="Eden, NC">
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="description">Anything else buyers should know?</label>
+    <textarea class="form-control" id="description" name="description" rows="3" placeholder="Highlighting, bent corners, includes the study guide..."></textarea>
+  </div>
+  <button class="btn btn-primary" type="submit">Yes, this is my book — list it</button>
+  <a class="btn btn-outline-secondary" href="{{ url_for('list_book') }}">No, wrong book — go back</a>
+</form>
+{% endblock %}

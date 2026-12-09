@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}List a Book — Verified Textbooks{% endblock %}
+{% block content %}
+<h1>List a book</h1>
+<p>Start with the ISBN number on the back of your book, above the barcode. We look it up live to check it is a real book, with the right title and edition. If the ISBN does not check out, the book cannot be listed.</p>
+<p>You do not have to be a student to sell here. Anyone can sell — the <strong>book</strong> is what gets verified.</p>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label" for="isbn">ISBN (10 or 13 digits)</label>
+    <input class="form-control" type="text" id="isbn" name="isbn" placeholder="9780393631678" required>
+  </div>
+  <button class="btn btn-primary" type="submit">Check this ISBN</button>
+</form>
+{% endblock %}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verified Textbooks — Real college books, checked by ISBN</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: #222; background: #f4f7fb; line-height: 1.6; }
+  .hero { background: #1e3a5f; color: #fff; padding: 48px 20px 40px; text-align: center; }
+  .hero h1 { margin: 0 0 8px; font-size: 40px; }
+  .hero p { margin: 0 auto; max-width: 560px; font-size: 18px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 32px 20px; }
+  h2 { color: #1e3a5f; margin-top: 40px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0; }
+  .btn { display: inline-block; padding: 14px 24px; border-radius: 8px; font-size: 17px; font-weight: bold; text-decoration: none; }
+  .btn-blue { background: #1e3a5f; color: #fff; }
+  .btn-outline { background: #fff; color: #1e3a5f; border: 2px solid #1e3a5f; }
+  .card { background: #fff; border-radius: 10px; padding: 20px; margin: 16px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .card h3 { margin-top: 0; color: #1e3a5f; }
+  .badge { display: inline-block; background: #1e3a5f; color: #fff; font-weight: bold; padding: 2px 10px; border-radius: 20px; font-size: 13px; }
+  ol.steps li { margin-bottom: 10px; }
+  footer { text-align: center; color: #666; font-size: 14px; padding: 24px 20px 40px; }
+  footer a { color: #1e3a5f; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>&#10003; Verified Textbooks</h1>
+  <p>Real used college textbooks, checked by ISBN. The right book, the right edition, no fakes, no scams.</p>
+</div>
+
+<div class="wrap">
+  <div class="buttons">
+    <a class="btn btn-blue" href="https://github.com/melanie-kennon/verified-textbooks">See the code on GitHub</a>
+    <a class="btn btn-outline" href="https://github.com/melanie-kennon/verified-textbooks">Live app coming soon</a>
+  </div>
+
+  <h2>What it is</h2>
+  <p>Finding a real used college textbook used to mean the college bookstore or Amazon — and even then you could end up with the wrong edition. Verified Textbooks is the fix: every book is checked by its ISBN number before it can be listed, and every listing is checked again every day, so sold and gone books come off the list.</p>
+
+  <h2>How verification works</h2>
+  <ol class="steps">
+    <li><strong>The ISBN is checked.</strong> The seller types the ISBN from the back of the book. The site looks it up live on Open Library and checks the title, author, edition and cover. If the ISBN does not match a real book, the book cannot be listed.</li>
+    <li><strong>The seller is a real person.</strong> Every seller signs up with a real name and a verified email. You do not have to be a student to sell — the <strong>book</strong> is what gets verified.</li>
+    <li><strong>The photo is the real book.</strong> The seller adds a photo of the actual copy they are selling, not a stock photo.</li>
+    <li><strong>Listings are checked every day.</strong> A copy the seller has not confirmed in 30 days is hidden until they confirm it again.</li>
+    <li><strong>Report a problem.</strong> Every listing has a report button, and every report gets checked.</li>
+  </ol>
+
+  <h2>What it costs</h2>
+  <p>The buyer pays the book price plus a <strong>$5 site fee</strong> on every sale. The seller gets the full book price. That small fee is how the site stays up.</p>
+
+  <h2>Real print books</h2>
+  <p>This site is for real print books you can hold in your hand — not digital-only copies. Lots of students, Melanie included, learn better with the book in hand.</p>
+
+  <h2>The catalog so far</h2>
+  <p>The catalog starts with 10 real books for courses at Forsyth Technical Community College in Winston-Salem, NC, each one verified live on Open Library:</p>
+  <div class="card">
+    <h3><span class="badge">Verified Book</span> CSC-118 — Swift Programming: The Big Nerd Ranch Guide, 2nd Edition</h3>
+    <p>Matthew Mathias, John Gallagher. ISBN 9780134610610.</p>
+  </div>
+  <div class="card">
+    <h3><span class="badge">Verified Book</span> ENG-111 — "They Say / I Say", 5th Edition</h3>
+    <p>Gerald Graff, Cathy Birkenstein. ISBN 9780393631678.</p>
+  </div>
+  <div class="card">
+    <h3><span class="badge">Verified Book</span> ENG-111 — The Norton Field Guide to Writing, Fifth edition</h3>
+    <p>Richard Bullock, Maureen Daly Goggin, Francine Weinberg. ISBN 9780393655803.</p>
+  </div>
+  <div class="card">
+    <h3><span class="badge">Verified Book</span> CTS-120 / CTS-220 — A+ Guide to IT Technical Support, 11th Edition</h3>
+    <p>Jean Andrews, Joy Dark, Jill West. ISBN 9780357108291.</p>
+  </div>
+  <div class="card">
+    <h3><span class="badge">Verified Book</span> DBA-110 — Database Systems: Design, Implementation, &amp; Management, 13th Edition</h3>
+    <p>Carlos Coronel, Steven Morris. ISBN 9781337627900.</p>
+  </div>
+  <div class="card">
+    <h3><span class="badge">Verified Book</span> SEC-110 — CompTIA Security+ Guide to Network Security Fundamentals, 7th Edition</h3>
+    <p>Mark Ciampa. ISBN 9780357424377.</p>
+  </div>
+  <div class="card">
+    <h3><span class="badge">Verified Book</span> SEC-110 — Principles of Information Security, 6th Edition</h3>
+    <p>Michael E. Whitman, Herbert J. Mattord. ISBN 9781337102063.</p>
+  </div>
+  <div class="card">
+    <h3><span class="badge">Verified Book</span> CTI-120 — CompTIA Network+ Guide to Networks, 9th Edition</h3>
+    <p>Jill West. ISBN 9780357508138.</p>
+  </div>
+  <div class="card">
+    <h3><span class="badge">Verified Book</span> CSC-121 — Python Programming: An Introduction to Computer Science, 3rd Edition</h3>
+    <p>John M. Zelle. ISBN 9781590282755.</p>
+  </div>
+  <div class="card">
+    <h3><span class="badge">Verified Book</span> NOS-230 — MCSA Guide to Installing and Configuring Windows Server 2012/R2, Exam 70-410</h3>
+    <p>Greg Tomsho. ISBN 9781285868653.</p>
+  </div>
+  <p>Every book starts with no copies listed — a copy only shows up when a real person lists their real book.</p>
+
+  <h2>For all of North America</h2>
+  <p>The catalog starts at Forsyth Tech and grows school by school. Anyone in the US or Canada can list a book or buy one, as long as the book itself checks out by ISBN.</p>
+
+  <footer>
+    <p>Built by Melanie Kennon</p>
+    <p><a href="https://github.com/melanie-kennon/verified-textbooks">github.com/melanie-kennon/verified-textbooks</a></p>
+  </footer>
+</div>
+</body>
+</html>

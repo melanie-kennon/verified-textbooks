@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}How Verification Works — Verified Textbooks{% endblock %}
+{% block content %}
+<h1>How verification works</h1>
+<p>Finding a real used textbook online used to mean the college bookstore or Amazon — and even then you could end up with the wrong edition. This site fixes that.</p>
+<ol>
+  <li class="mb-3"><span class="step-num">1</span> <strong>The ISBN is checked.</strong> The seller types the ISBN from the back of the book. We look it up live on Open Library and check the title, author, edition and cover. If the ISBN does not match a real book, the book cannot be listed.</li>
+  <li class="mb-3"><span class="step-num">2</span> <strong>The seller is a real person.</strong> Every seller signs up with a real name and a verified email. You do not have to be a student to sell — the <strong>book</strong> is what gets verified.</li>
+  <li class="mb-3"><span class="step-num">3</span> <strong>The photo is the real book.</strong> The seller adds a photo of the actual copy they are selling, not a stock photo.</li>
+  <li class="mb-3"><span class="step-num">4</span> <strong>Listings are checked every day.</strong> A copy the seller has not confirmed in 30 days is hidden until they confirm it again, so sold and gone books come off the list.</li>
+  <li class="mb-3"><span class="step-num">5</span> <strong>Report a problem.</strong> Every listing has a report button. We check every report.</li>
+</ol>
+<h2>What it costs</h2>
+<p>The buyer pays the book price plus a <strong>${{ site_fee }} site fee</strong> on every sale. The seller gets the full book price. That small fee is how this site stays up.</p>
+<h2>What we do not do</h2>
+<p>We do not sell digital-only copies. This site is for real print books you can hold in your hand. We do not list a book unless its ISBN checks out, and there are no unverified listings here at all.</p>
+{% endblock %}

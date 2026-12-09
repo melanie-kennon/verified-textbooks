@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}My Orders — Verified Textbooks{% endblock %}
+{% block content %}
+<h1>My orders</h1>
+<h2>Books I bought</h2>
+{% if orders %}
+{% for o in orders %}
+<div class="card mb-3">
+  <div class="card-body">
+    <h5>{{ o.book_title }}</h5>
+    <p>
+      Book price ${{ o.price }} + ${{ o.site_fee }} site fee = <strong>${{ o.total }} total</strong><br>
+      Status: <strong>{{ o.status }}</strong> &middot; Ordered {{ o.created }}
+    </p>
+    <a class="btn btn-primary btn-sm" href="{{ url_for('pay', order_id=o.id) }}">View / pay</a>
+    {% if o.status in ('pending', 'paid') %}
+    <form method="post" action="{{ url_for('order_action', order_id=o.id, action='cancel') }}" style="display:inline">
+      <button class="btn btn-outline-secondary btn-sm" type="submit">Cancel this order</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% endfor %}
+{% else %}
+<p>You have not bought any books yet.</p>
+{% endif %}
+
+<h2 class="mt-4">Books I sold</h2>
+{% if sales %}
+{% for o in sales %}
+<div class="card mb-3">
+  <div class="card-body">
+    <h5>{{ o.book_title }}</h5>
+    <p>
+      Buyer: {{ o.buyer_name }} ({{ o.buyer_email }})<br>
+      Book price ${{ o.price }} — you get the full book price. Site fee ${{ o.site_fee }} is paid by the buyer.<br>
+      Status: <strong>{{ o.status }}</strong> &middot; Ordered {{ o.created }}
+    </p>
+  </div>
+</div>
+{% endfor %}
+{% else %}
+<p>You have not sold any books yet.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Admin — Verified Textbooks{% endblock %}
+{% block content %}
+<h1>Admin</h1>
+
+<h2>Daily check</h2>
+<p>The daily check hides copies the seller has not confirmed in 30 days and re-checks every ISBN on Open Library.</p>
+<form method="post" action="{{ url_for('admin_run_check') }}">
+  <button class="btn btn-primary" type="submit">Run daily check now</button>
+</form>
+{% if checks %}
+<ul class="mt-2">
+  {% for c in checks %}
+  <li>{{ c.checked_at }} — {{ c.checked }} checked, {{ c.hidden }} hidden, {{ c.reactivated }} reactivated{% if c.note %} — {{ c.note }}{% endif %}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+<h2 class="mt-4">Hidden listings</h2>
+{% if hidden %}
+{% for l in hidden %}
+<p>{{ l.title }} — last checked {{ l.last_checked }} (missed {{ l.missed_checks }} checks)</p>
+{% endfor %}
+{% else %}
+<p>No hidden listings right now.</p>
+{% endif %}
+
+<h2 class="mt-4">Orders</h2>
+{% if orders %}
+<table class="table">
+  <tr><th>Order</th><th>Book</th><th>Buyer</th><th>Price</th><th>Fee</th><th>Total</th><th>Status</th></tr>
+  {% for o in orders %}
+  <tr>
+    <td>{{ o.id }}</td>
+    <td>{{ o.book_title }}</td>
+    <td>{{ o.buyer }}</td>
+    <td>${{ o.price }}</td>
+    <td>${{ o.site_fee }}</td>
+    <td>${{ o.total }}</td>
+    <td>{{ o.status }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No orders yet.</p>
+{% endif %}
+
+<h2 class="mt-4">Reports</h2>
+{% if reports %}
+{% for r in reports %}
+<p><strong>{{ r.book_title }}</strong> — {{ r.reason }} ({{ r.created }})</p>
+{% endfor %}
+{% else %}
+<p>No reports yet.</p>
+{% endif %}
+
+<h2 class="mt-4">Users</h2>
+<ul>
+  {% for u in users %}
+  <li>{{ u.name }} ({{ u.email }}) — {{ u.role }} — email verified: {{ "Yes" if u.email_verified else "No" }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

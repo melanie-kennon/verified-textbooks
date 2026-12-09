@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Verified Textbooks — Real college books, checked by ISBN{% endblock %}
+{% block content %}
+<h1>Find a real textbook</h1>
+<p>Every book here is checked by its ISBN number, so you get the right book and the right edition. No fake listings, no scams. The buyer pays the book price plus a ${{ site_fee }} site fee. The seller gets the full book price.</p>
+<p><strong>{{ total_copies }}</strong> verified {{ "copy" if total_copies == 1 else "copies" }} listed right now.</p>
+
+<form method="get" class="row g-2 mb-4">
+  <div class="col-md-4"><input class="form-control" type="text" name="q" placeholder="Title, author, ISBN, course or school" value="{{ filters.q }}"></div>
+  <div class="col-md-2">
+    <select class="form-select" name="course">
+      <option value="">All courses</option>
+      {% for c in courses %}<option value="{{ c }}" {% if filters.course == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2">
+    <select class="form-select" name="school">
+      <option value="">All schools</option>
+      {% for s in schools %}<option value="{{ s }}" {% if filters.school == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2">
+    <select class="form-select" name="sort">
+      <option value="price_low" {% if filters.sort == 'price_low' %}selected{% endif %}>Lowest price first</option>
+      <option value="price_high" {% if filters.sort == 'price_high' %}selected{% endif %}>Highest price first</option>
+      <option value="title" {% if filters.sort == 'title' %}selected{% endif %}>Title A to Z</option>
+      <option value="newest" {% if filters.sort == 'newest' %}selected{% endif %}>Newest in the catalog</option>
+    </select>
+  </div>
+  <div class="col-md-1"><input class="form-control" type="number" name="max_price" placeholder="Max $" value="{{ filters.max_price }}"></div>
+  <div class="col-md-1"><button class="btn btn-primary w-100" type="submit">Search</button></div>
+</form>
+
+{% if books %}
+<div class="row">
+  {% for b in books %}
+  <div class="col-md-4 mb-4">
+    <div class="card h-100">
+      {% if b.cover_url %}
+      <img class="card-img-top book-cover" src="{{ b.cover_url }}" alt="Cover of {{ b.title }}">
+      {% else %}
+      <div class="cover-missing">No cover image yet.<br>The book is still verified by ISBN.</div>
+      {% endif %}
+      <div class="card-body">
+        <span class="badge verified-badge">&#10003; Verified Book</span>
+        <h5 class="card-title mt-2">{{ b.title }}</h5>
+        <p class="card-text">
+          {{ b.authors }}<br>
+          {% if b.edition %}{{ b.edition }} &middot; {% endif %}{{ b.publisher }}{% if b.publish_date %} &middot; {{ b.publish_date }}{% endif %}<br>
+          ISBN {{ b.isbn }}<br>
+          {{ b.course_code }} &middot; {{ b.school }}
+        </p>
+        {% if b.copies %}
+        <p><strong>{{ b.copies }} {{ "copy" if b.copies == 1 else "copies" }} listed</strong> — from ${{ b.low_price }}</p>
+        {% else %}
+        <p>No copies listed yet — be the first to list this book.</p>
+        {% endif %}
+        <a class="btn btn-primary" href="{{ url_for('book_detail', isbn=b.isbn) }}">See this book</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<p>No books match that search. Try a different title, author, ISBN or course.</p>
+{% endif %}
+{% endblock %}

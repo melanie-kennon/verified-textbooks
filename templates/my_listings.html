@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}My Listings — Verified Textbooks{% endblock %}
+{% block content %}
+<h1>My listings</h1>
+<p>Your copies stay listed as long as you confirm they are still available. If you do not confirm for 30 days, the daily check hides the copy until you confirm it again.</p>
+{% if listings %}
+{% for l in listings %}
+<div class="card mb-3">
+  <div class="card-body">
+    <h5>{{ l.title }} — ${{ l.price }} ({{ l.condition }})</h5>
+    <p>
+      Status: <strong>{{ l.status }}</strong><br>
+      Verified on {{ l.verified_on }} &middot; Last checked {{ l.last_checked }}
+    </p>
+    {% if l.status in ('available', 'hidden') %}
+    <form method="post" action="{{ url_for('confirm_listing', listing_id=l.id) }}" style="display:inline">
+      <button class="btn btn-primary btn-sm" type="submit">Still available — confirm it</button>
+    </form>
+    {% endif %}
+    <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('listing_detail', listing_id=l.id) }}">See the listing</a>
+  </div>
+</div>
+{% endfor %}
+{% else %}
+<p>You have not listed any books yet. <a href="{{ url_for('list_book') }}">List a book</a>.</p>
+{% endif %}
+{% endblock %}

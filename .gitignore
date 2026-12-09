@@ -1,0 +1,8 @@
+verifiedtextbooks.db
+test_verifiedtextbooks.db
+listing_check.log
+static/uploads/*
+!.gitkeep
+.venv/
+__pycache__/
+*.pyc
