@@ -699,5 +699,19 @@ CATALOG = [
         "course_code": 'Data Analysis',
         "school": 'Forsyth Technical Community College',
     },
+    {
+        # Melanie's own copy, added Dec 9, 2026. ISBN read from the
+        # copyright page photo; verified live on Open Library.
+        # Cover says Twelfth Edition.
+        "isbn": '9780137598496',
+        "title": 'Java How to Program',
+        "authors": 'Paul Deitel, Harvey Deitel',
+        "edition": '12th Edition',
+        "publisher": 'Pearson Education',
+        "publish_date": '2025',
+        "cover_url": None,
+        "course_code": 'CSC-151',
+        "school": 'Forsyth Technical Community College',
+    },
 
 ]
